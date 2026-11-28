@@ -9,7 +9,7 @@ const TodayTask = () => {
     const email = user.email
     console.log(email);
     const today = new Date().toISOString()
-    const { data: todaysTask, refetch } = useQuery({
+    const { data: todaysTask, refetch, isLoading } = useQuery({
         queryKey: ["todaysTask", email],
         queryFn: async () => {
             const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?from=${today}&to=${today}&email=${email}`)
@@ -31,34 +31,46 @@ const TodayTask = () => {
 
                 <span className="h-px w-10 bg-linear-to-l from-transparent to-indigo-400"></span>
             </div>
-
-            <div className="max-w-4xl mx-auto space-y-3">
-                {todaysTask?.result?.length > 0 ? (
-                    todaysTask?.result?.map((task) =>
-                        <ActivitiesCard
-                            key={task._id}
-                            task={task}
-                            refetch={refetch}
-                        >
-                        </ActivitiesCard>
-                    )
-
-                ) : <div className="flex flex-col items-center justify-center text-center py-12 px-4 bg-[#182238] rounded-xl border border-gray-700/50">
-                    <div className="w-14 h-14 flex items-center justify-center rounded-full bg-gray-700/50 mb-4">
-                        <span className="text-3xl">📝</span>
+            {
+                isLoading ? (
+                    <div className='flex justify-center items-center'>
+                        <span className="loading loading-bars loading-md"></span>
                     </div>
+                ) :
 
-                    <h2 className="text-lg sm:text-xl font-semibold text-white mb-1">
-                        No Tasks Added Yet
-                    </h2>
+                    todaysTask?.result?.length > 0 ?
+                        <div className="max-w-4xl mx-auto space-y-3">
+                            {
+                                todaysTask?.result?.map((task) =>
+                                    <ActivitiesCard
+                                        key={task._id}
+                                        task={task}
+                                        refetch={refetch}
+                                    >
+                                    </ActivitiesCard>
 
-                    <p className="text-sm text-gray-400 max-w-xs">
-                        You haven't added any tasks yet. Start organizing your day by adding your first task.
-                    </p>
-                </div>
-                }
+                                )
+                            }
+                        </div>
+                        :
+                        <div className="flex flex-col items-center justify-center text-center py-12 px-4 bg-[#182238] rounded-xl border border-gray-700/50">
+                            <div className="w-14 h-14 flex items-center justify-center rounded-full bg-gray-700/50 mb-4">
+                                <span className="text-3xl">📝</span>
+                            </div>
 
-            </div>
+                            <h2 className="text-lg sm:text-xl font-semibold text-white mb-1">
+                                No Tasks Added Yet
+                            </h2>
+
+                            <p className="text-sm text-gray-400 max-w-xs">
+                                You haven't added any tasks yet. Start organizing your day by adding your first task.
+                            </p>
+                        </div>
+
+
+
+
+            }
 
 
 
