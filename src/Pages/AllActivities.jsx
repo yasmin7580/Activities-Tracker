@@ -7,7 +7,7 @@ import AuthContext from '../Context/AuthContext';
 import { Link } from 'react-router';
 
 const AllActivities = () => {
-
+    const { loading } = useContext(AuthContext)
     const { user } = useContext(AuthContext)
     const [search, setSearch] = useState("") // app | activities app
     const [from, setFrom] = useState("")
@@ -22,7 +22,7 @@ const AllActivities = () => {
     const skipValue = (currentPage * limit) - limit
 
 
-    const { data: activities, refetch } = useQuery({
+    const { data: activities, refetch, isLoading } = useQuery({
         queryKey: ["activities", search, from, to, email, currentPage, limit], // queryKey is the name of the query
         queryFn: async () => {
             const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?search=${search}&from=${from}&to=${to}&email=${email}&limit=${limit}&skip=${skipValue}`)
@@ -60,37 +60,49 @@ const AllActivities = () => {
             </div>
 
 
-            <div className=''>
-                <div className='flex gap-1'>
-                    <input className='input w-full mb-2 bg-[#182238] outline-none' type="text"
-                        placeholder='Search Description'
-                        onChange={(e) => setSearch(e.target.value)}
-                        value={search}
-                    />
-                    {(search || from || to) &&
-                        <button onClick={handleReset} className='btn border border-red-500 bg-red-500/10 text-red-500'><X size={19} /></button>
-                    }
-                </div>
-                <div className='grid grid-cols-2 gap-1 mb-2'>
-                    <input className='input bg-[#182238] outline-none' type="date"
-                        placeholder='Add start-date'
-                        onChange={(e) => setFrom(e.target.value)}
-                        value={from}
-                    />
 
-                    <input className='input bg-[#182238] outline-none' type="date"
-                        placeholder='Add end-date'
-                        onChange={(e) => setTo(e.target.value)}
-                        value={to}
-                    />
 
+
+            {isLoading ? (
+                <div className='flex justify-center items-center'>
+                    <span className="loading loading-bars loading-md"></span>
                 </div>
 
-            </div>
-            {
+            ) :
+
+
+
+
                 activities?.result?.length > 0 ?
                     <>
 
+                        <div >
+                            <div className='flex gap-1'>
+                                <input className='input w-full mb-2 bg-[#182238] outline-none' type="text"
+                                    placeholder='Search Description'
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    value={search}
+                                />
+                                {(search || from || to) &&
+                                    <button onClick={handleReset} className='btn border border-red-500 bg-red-500/10 text-red-500'><X size={19} /></button>
+                                }
+                            </div>
+                            <div className='grid grid-cols-2 gap-1 mb-2'>
+                                <input className='input bg-[#182238] outline-none' type="date"
+                                    placeholder='Add start-date'
+                                    onChange={(e) => setFrom(e.target.value)}
+                                    value={from}
+                                />
+
+                                <input className='input bg-[#182238] outline-none' type="date"
+                                    placeholder='Add end-date'
+                                    onChange={(e) => setTo(e.target.value)}
+                                    value={to}
+                                />
+
+                            </div>
+
+                        </div>
 
 
                         <div className="max-w-4xl mx-auto space-y-3 ">
@@ -148,6 +160,7 @@ const AllActivities = () => {
 
 
             }
+
 
 
 
