@@ -5,6 +5,7 @@ import { useContext, useState } from 'react';
 import { ArrowLeft, ArrowRight, CalendarCheck, Plus, RotateCcw, X } from 'lucide-react';
 import AuthContext from '../Context/AuthContext';
 import { Link } from 'react-router';
+import Skeleton from 'react-loading-skeleton';
 
 const AllActivities = () => {
     const { loading } = useContext(AuthContext)
@@ -59,50 +60,47 @@ const AllActivities = () => {
                 <span className="h-px w-10 bg-linear-to-l from-transparent to-indigo-400"></span>
             </div>
 
+            <div >
+                <div className='flex gap-1'>
+                    <input className='input w-full mb-2 bg-[#182238] outline-none' type="text"
+                        placeholder='Search Description'
+                        onChange={(e) => setSearch(e.target.value)}
+                        value={search}
+                    />
+                    {(search || from || to) &&
+                        <button onClick={handleReset} className='btn border border-red-500 bg-red-500/10 text-red-500'><X size={19} /></button>
+                    }
+                </div>
+                <div className='grid grid-cols-2 gap-1 mb-2'>
+                    <input className='input bg-[#182238] outline-none' type="date"
+                        placeholder='Add start-date'
+                        onChange={(e) => setFrom(e.target.value)}
+                        value={from}
+                    />
 
+                    <input className='input bg-[#182238] outline-none' type="date"
+                        placeholder='Add end-date'
+                        onChange={(e) => setTo(e.target.value)}
+                        value={to}
+                    />
+
+                </div>
+
+            </div>
 
 
 
             {isLoading ? (
-                <div className='flex justify-center items-center'>
-                    <span className="loading loading-bars loading-md"></span>
-                </div>
+                
+                <ActivitiesCard></ActivitiesCard>
+
 
             ) :
-
-
-
 
                 activities?.result?.length > 0 ?
                     <>
 
-                        <div >
-                            <div className='flex gap-1'>
-                                <input className='input w-full mb-2 bg-[#182238] outline-none' type="text"
-                                    placeholder='Search Description'
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    value={search}
-                                />
-                                {(search || from || to) &&
-                                    <button onClick={handleReset} className='btn border border-red-500 bg-red-500/10 text-red-500'><X size={19} /></button>
-                                }
-                            </div>
-                            <div className='grid grid-cols-2 gap-1 mb-2'>
-                                <input className='input bg-[#182238] outline-none' type="date"
-                                    placeholder='Add start-date'
-                                    onChange={(e) => setFrom(e.target.value)}
-                                    value={from}
-                                />
 
-                                <input className='input bg-[#182238] outline-none' type="date"
-                                    placeholder='Add end-date'
-                                    onChange={(e) => setTo(e.target.value)}
-                                    value={to}
-                                />
-
-                            </div>
-
-                        </div>
 
 
                         <div className="max-w-4xl mx-auto space-y-3 ">
