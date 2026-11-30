@@ -1,7 +1,8 @@
 
 
 const startTime = (time) => {
-    return time.setHours(0, 0, 0, 0)
+    if (!time) ""
+    return new Date(time.setHours(0, 0, 0, 0)).toISOString()
 };
 
 export default startTime;
