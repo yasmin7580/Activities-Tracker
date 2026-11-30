@@ -14,7 +14,7 @@ const TodayTask = () => {
     const { data: todaysTask, refetch, isLoading } = useQuery({
         queryKey: ["todaysTask", email],
         queryFn: async () => {
-            const { data: result } = await axios.get(`http://localhost:3000/activities?email=${email}`, {
+            const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?email=${email}`, {
                 params: { from: today, to: today }
             })
             // const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?from=${today}&to=${today}&email=${email}`)
