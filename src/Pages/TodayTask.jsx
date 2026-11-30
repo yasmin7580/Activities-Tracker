@@ -6,19 +6,25 @@ import AuthContext from '../Context/AuthContext';
 
 const TodayTask = () => {
     const { user } = useContext(AuthContext)
+    // const email = "leonsikhder@gmail.com"
     const email = user.email
     console.log(email);
-    const today = new Date().toISOString()
+    const today = new Date()
+    console.log(today);
     const { data: todaysTask, refetch, isLoading } = useQuery({
         queryKey: ["todaysTask", email],
         queryFn: async () => {
-            const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?from=${today}&to=${today}&email=${email}`)
-            console.log(todaysTask);
+            const { data: result } = await axios.get(`http://localhost:3000/activities?email=${email}`, {
+                params: { from: today, to: today }
+            })
+            // const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?from=${today}&to=${today}&email=${email}`)
+            console.log(result);
             return result
         }
     })
     console.log(today)
 
+    new Date().toLocaleDateString()
 
     return (
         <div className="min-h-screen bg-[#0f1629] p-4 sm:p-6">

@@ -14,7 +14,7 @@ const AllActivities = () => {
     const [search, setSearch] = useState("") // app | activities app
     const [from, setFrom] = useState("")
     const [to, setTo] = useState("")
-    const email = user?.email
+    const email = user.email
 
     // console.log("user" , user);
     console.log("frontend-email", email);
