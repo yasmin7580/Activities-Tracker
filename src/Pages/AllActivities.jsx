@@ -25,13 +25,12 @@ const AllActivities = () => {
     const skipValue = (currentPage * limit) - limit
 
 
-    const { data: activities, refetch, isLoading } = useQuery({
+    const { data: activities = { result: [...Array(4)], totalActivitiesCounts: 0 }, refetch, isLoading } = useQuery({ // result, totalActivities count
         queryKey: ["activities", search, from, to, email, currentPage, limit], // queryKey is the name of the query
         queryFn: async () => {
-            const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?search=${search}&from=${startTime(from)}&to=${endTime(to)}&email=${email}&limit=${limit}&skip=${skipValue}`)
-            console.log("api res", result);
-            return result
-
+            const { data: result2 } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?search=${search}&from=${startTime(from)}&to=${endTime(to)}&email=${email}&limit=${limit}&skip=${skipValue}`)
+            console.log("api res", result2);
+            return result2
         }
     })
     const totalActivitiesCounts = activities?.totalActivitiesCounts || 0
@@ -48,6 +47,7 @@ const AllActivities = () => {
     console.log(activities);
     console.log("total", activities?.totalActivitiesCounts)
     console.log("result", activities?.result);
+    const isSearched = !isLoading && search.trim().length !== 0
     return (
 
         <div className='p-2 bg-[#0f172a]'>
@@ -93,38 +93,36 @@ const AllActivities = () => {
 
 
 
-            {isLoading ? (
 
-                <ActivitiesCard></ActivitiesCard>
-            ) : activities?.result?.length > 0 ? (
 
-                <>
-                    <div className="max-w-4xl mx-auto space-y-3 ">
 
+            <div className="max-w-4xl mx-auto space-y-3 ">
+                {
+                    activities?.result?.map((activity, index) => // 0
+                        <ActivitiesCard key={index} task={activity} refetch={refetch} ></ActivitiesCard>
+                    )
+                }
+            </div>
+            {
+                totalPageCount > 1 &&
+                <div className='flex justify-center p-3'>
+                    <div className='space-x-1'>
+                        <button onClick={() => setCurrentPage(prev => prev - 1)} className='btn bg-[#182238] rounded-full' disabled={currentPage === 1}><ArrowLeft size={18}></ArrowLeft></button>
                         {
-                            activities?.result?.map((activity, index) => // 0
-                                <ActivitiesCard key={index} task={activity} refetch={refetch} ></ActivitiesCard>
+                            [...Array(totalPageCount)].map((_, index) =>
+                                <button onClick={() => setCurrentPage(index + 1)} className={`btn bg-[#286091] rounded-full ${currentPage !== index + 1 ? "" : "btn-dash bg-[#182238] rounded-full"}`}>{index + 1}</button>
                             )
-                        }
-                    </div>
-                    {
-                        totalPageCount > 1 &&
-                        <div className='flex justify-center p-3'>
-                            <div className='space-x-1'>
-                                <button onClick={() => setCurrentPage(prev => prev - 1)} className='btn bg-[#182238] rounded-full' disabled={currentPage === 1}><ArrowLeft size={18}></ArrowLeft></button>
-                                {
-                                    [...Array(totalPageCount)].map((_, index) =>
-                                        <button onClick={() => setCurrentPage(index + 1)} className={`btn bg-[#286091] rounded-full ${currentPage !== index + 1 ? "" : "btn-dash bg-[#182238] rounded-full"}`}>{index + 1}</button>
-                                    )
 
-                                }
-                                <button onClick={() => setCurrentPage(prev => prev + 1)} className='btn bg-[#182238]  rounded-full' disabled={currentPage === totalPageCount}><ArrowRight size={18}></ArrowRight></button>
-                            </div>
-                        </div>
-                    }
-                </>
-            ) : search.trim().length > 0 ? (
-                <div className="flex justify-center px-4 py-10">
+                        }
+                        <button onClick={() => setCurrentPage(prev => prev + 1)} className='btn bg-[#182238]  rounded-full' disabled={currentPage === totalPageCount}><ArrowRight size={18}></ArrowRight></button>
+                    </div>
+                </div>
+            }
+
+            {
+                isSearched && activities?.result?.length === 0 &&
+
+                < div className="flex justify-center px-4 py-10">
                     <div className="w-full max-w-md bg-[#182238] border border-slate-700/60 rounded-xl p-6 sm:p-8 text-center shadow-lg">
                         <div className="text-cyan-400 text-4xl mb-4">
                             <Search className="mx-auto" size={38} />
@@ -139,7 +137,11 @@ const AllActivities = () => {
                         </p>
                     </div>
                 </div>
-            ) :
+            }
+
+
+            {
+                !isLoading && activities?.result?.length === 0 && !isSearched &&
 
                 <div className="flex max-w-sm flex-col items-center text-center">
 
@@ -171,8 +173,9 @@ const AllActivities = () => {
 
                     </div>
                 </div>
-
             }
+
+
 
 
 
