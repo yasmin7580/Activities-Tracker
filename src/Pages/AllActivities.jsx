@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, CalendarCheck, Plus, RotateCcw, Search, X } from
 import AuthContext from '../Context/AuthContext';
 import { Link } from 'react-router';
 import Skeleton from 'react-loading-skeleton';
+import startTime from '../utils/startTime';
+import endTime from '../utils/endTime';
 
 const AllActivities = () => {
     const { limit } = useContext(AuthContext)
@@ -26,7 +28,7 @@ const AllActivities = () => {
     const { data: activities, refetch, isLoading } = useQuery({
         queryKey: ["activities", search, from, to, email, currentPage, limit], // queryKey is the name of the query
         queryFn: async () => {
-            const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?search=${search}&from=${from}&to=${to}&email=${email}&limit=${limit}&skip=${skipValue}`)
+            const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?search=${search}&from=${startTime(from)}&to=${endTime(to)}&email=${email}&limit=${limit}&skip=${skipValue}`)
             console.log("api res", result);
             return result
 

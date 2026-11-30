@@ -3,6 +3,8 @@ import axios from 'axios';
 import ActivitiesCard from '../Components/ActivitiesCard';
 import { useContext } from 'react';
 import AuthContext from '../Context/AuthContext';
+import endTime from '../utils/endTime';
+import startTime from '../utils/startTime';
 
 const TodayTask = () => {
     const { user } = useContext(AuthContext)
@@ -15,7 +17,7 @@ const TodayTask = () => {
         queryKey: ["todaysTask", email],
         queryFn: async () => {
             const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?email=${email}`, {
-                params: { from: today, to: today }
+                params: { from: startTime(today), to: endTime(today) }
             })
             // const { data: result } = await axios.get(`https://activities-tracker-backend.vercel.app/activities?from=${today}&to=${today}&email=${email}`)
             console.log(result);
