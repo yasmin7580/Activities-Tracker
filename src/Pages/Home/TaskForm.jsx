@@ -31,25 +31,30 @@ const TaskForm = () => {
 
         formData.startTime = new Date(new Date(formData.startDate).setHours(hours, minute, 0, 0))
         formData.endTime = new Date(new Date(formData.endDate).setHours(hours2, minute2, 0, 0))
+        console.log(typeof formData.startTime);
 
         const startTimeHour = format(formData.startTime, 'H')
         const endTimeHour = format(formData.endTime, "H")
         const startTimeMin = format(formData.startTime, 'm')
         const endTimeMin = format(formData.endTime, 'm')
+        console.log(typeof startTimeHour);
 
         // if end date is greater than start date no need to check the conditions
 
-        if (new Date(formData.startTime).toDateString() === new Date(formData.endTime).toDateString()) {
-            console.log(new Date(formData.startTime).toDateString(), new Date(formData.endTime).toDateString())
-            if (startTimeHour > endTimeHour) {
-                return toast.error("End time must be after start time")
-            }
+        // if (new Date(formData.startTime).toDateString() === new Date(formData.endTime).toDateString()) {
+        //     console.log(new Date(formData.startTime).toDateString(), new Date(formData.endTime).toDateString())
+        //     if (startTimeHour > endTimeHour) {
+        //         return toast.error("End time must be after start time")
+        //     }
 
-            if (endTimeHour === startTimeHour) {
-                if (endTimeMin < startTimeMin) {
-                    return toast.error("End Time must me after start Time")
-                }
-            }
+        //     if (endTimeHour === startTimeHour) {
+        //         if (endTimeMin < startTimeMin) {
+        //             return toast.error("End Time must me after start Time")
+        //         }
+        //     }
+        // }
+        if (formData.endTime <= formData.startTime) {
+            return toast.error("End time must be after start time")
         }
 
         // console.log({ startTimeHour, endTimeHour, startTimeMin, endTimeMin });
@@ -64,9 +69,9 @@ const TaskForm = () => {
             toast.dismiss(toastId)
             form.reset()
             refetch()
+            toast.success("Activity Added successfully")
             // now i want to fetch "" api
             await queryClient.invalidateQueries({ queryKey: ["todaysTask"] })
-            toast.success("Activity Added successfully")
         } catch (error) {
 
             toast.dismiss(toastId)
@@ -78,7 +83,7 @@ const TaskForm = () => {
 
 
 
-  
+
 
 
     console.log(new Date())
@@ -100,7 +105,7 @@ const TaskForm = () => {
                                 </span>
 
                             </div>
-                           
+
 
                         </div>
 

@@ -2,12 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import ActivitiesCard from '../Components/ActivitiesCard';
 import { useContext, useState } from 'react';
-import { ArrowLeft, ArrowRight, CalendarCheck, Plus, RotateCcw, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarCheck, Plus, RotateCcw, Search, X } from 'lucide-react';
 import AuthContext from '../Context/AuthContext';
 import { Link } from 'react-router';
 import Skeleton from 'react-loading-skeleton';
 
 const AllActivities = () => {
+    const { limit } = useContext(AuthContext)
     const { loading } = useContext(AuthContext)
     const { user } = useContext(AuthContext)
     const [search, setSearch] = useState("") // app | activities app
@@ -18,7 +19,6 @@ const AllActivities = () => {
     // console.log("user" , user);
     console.log("frontend-email", email);
 
-    const [limit, setLimit] = useState(4)
     const [currentPage, setCurrentPage] = useState(1)
     const skipValue = (currentPage * limit) - limit
 
@@ -90,72 +90,85 @@ const AllActivities = () => {
 
 
 
+
             {isLoading ? (
-                
+
                 <ActivitiesCard></ActivitiesCard>
+            ) : activities?.result?.length > 0 ? (
 
+                <>
+                    <div className="max-w-4xl mx-auto space-y-3 ">
 
-            ) :
-
-                activities?.result?.length > 0 ?
-                    <>
-
-
-
-
-                        <div className="max-w-4xl mx-auto space-y-3 ">
-
-                            {
-                                activities?.result?.map((activity, index) => // 0
-                                    <ActivitiesCard key={index} task={activity} refetch={refetch} ></ActivitiesCard>
-                                )
-                            }
-                        </div>
+                        {
+                            activities?.result?.map((activity, index) => // 0
+                                <ActivitiesCard key={index} task={activity} refetch={refetch} ></ActivitiesCard>
+                            )
+                        }
+                    </div>
+                    {
+                        totalPageCount > 1 &&
                         <div className='flex justify-center p-3'>
-                            <div className='space-x-5'>
+                            <div className='space-x-1'>
                                 <button onClick={() => setCurrentPage(prev => prev - 1)} className='btn bg-[#182238] rounded-full' disabled={currentPage === 1}><ArrowLeft size={18}></ArrowLeft></button>
                                 {
                                     [...Array(totalPageCount)].map((_, index) =>
-                                        <button onClick={() => setCurrentPage(index + 1)} className={`btn bg-[#286091] rounded-full ${currentPage !== index + 1 ? "btn-dash bg-[#182238] rounded-full" : ""}`}>{index + 1}</button>
+                                        <button onClick={() => setCurrentPage(index + 1)} className={`btn bg-[#286091] rounded-full ${currentPage !== index + 1 ? "" : "btn-dash bg-[#182238] rounded-full"}`}>{index + 1}</button>
                                     )
 
                                 }
                                 <button onClick={() => setCurrentPage(prev => prev + 1)} className='btn bg-[#182238]  rounded-full' disabled={currentPage === totalPageCount}><ArrowRight size={18}></ArrowRight></button>
                             </div>
                         </div>
-                    </>
-                    : < div className="flex min-h-[350px] items-center justify-center rounded-xl border border-slate-700/50 bg-[#182238] px-4 py-8">
-
-                        <div className="flex max-w-sm flex-col items-center text-center">
-
-                            <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-400/10 bg-[#0f172a]">
-                                <CalendarCheck
-                                    size={38}
-                                    className="text-cyan-400"
-                                    strokeWidth={1.5}
-                                />
-                            </div>
-
-                            <h2 className="text-xl font-bold text-white">
-                                No Activities Yet!
-                            </h2>
-
-                            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                                Your day is waiting to be organized.
-                                Start tracking your activities and make
-                                every moment count.
-                            </p>
-
-                            <Link to={"/"}
-                                className="mt-5 flex items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 active:scale-95"
-                            >
-                                <Plus size={18} />
-                                Add Your First Activity
-                            </Link>
-
+                    }
+                </>
+            ) : search.trim().length > 0 ? (
+                <div className="flex justify-center px-4 py-10">
+                    <div className="w-full max-w-md bg-[#182238] border border-slate-700/60 rounded-xl p-6 sm:p-8 text-center shadow-lg">
+                        <div className="text-cyan-400 text-4xl mb-4">
+                            <Search className="mx-auto" size={38} />
                         </div>
+
+                        <h2 className="text-lg sm:text-xl font-semibold text-white mb-2">
+                            No Matching Activities Found
+                        </h2>
+
+                        <p className="text-sm text-gray-400">
+                            Try searching with a different keyword.
+                        </p>
+                    </div>
+                </div>
+            ) :
+
+                <div className="flex max-w-sm flex-col items-center text-center">
+
+                    <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-400/10 bg-[#0f172a]">
+                        <CalendarCheck
+                            size={38}
+                            className="text-cyan-400"
+                            strokeWidth={1.5}
+                        />
                     </div>
 
+                    <h2 className="text-xl font-bold text-white">
+                        No Activities Yet!
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                        Your day is waiting to be organized.
+                        Start tracking your activities and make
+                        every moment count.
+                    </p>
+
+                    < div className="flex min-h-[350px] items-center justify-center rounded-xl border border-slate-700/50 bg-[#182238] px-4 py-8">
+                        <Link to={"/"}
+                            className="mt-5 flex items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 active:scale-95"
+                        >
+                            <Plus size={18} />
+                            Add Your First Activity
+                        </Link>
+
+                    </div>
+                </div>
 
             }
 

@@ -3,7 +3,7 @@ import AuthContext from '../Context/AuthContext';
 import Swal from 'sweetalert2';
 import { signOut } from 'firebase/auth';
 import auth from '../../firebase.init';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { CircleUserRound, LogOut, Mail, Settings, ShieldCheck, UserRoundPen } from 'lucide-react';
 
 const Profile = () => {
@@ -96,13 +96,13 @@ const Profile = () => {
 
                                 </div>
 
-                                <button
+                                <Link to={"/setting"}
                                     type="button"
                                     className="flex shrink-0 items-center justify-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:bg-cyan-400/20 active:scale-95"
                                 >
                                     <UserRoundPen size={17} />
                                     Edit Profile
-                                </button>
+                                </Link>
 
                             </div>
 
@@ -149,7 +149,7 @@ const Profile = () => {
                                     Account Settings
                                 </h3>
 
-                                <button
+                                <Link to={"/setting"}
                                     type="button"
                                     className="flex w-full items-center gap-3 rounded-lg border border-slate-700/60 bg-[#0f172a]/40 p-3 text-left transition hover:border-cyan-400/30 hover:bg-[#0f172a]/80"
                                 >
@@ -162,7 +162,7 @@ const Profile = () => {
                                             Manage your account preferences
                                         </p>
                                     </div>
-                                </button>
+                                </Link>
                             </div>
 
                             {/* Logout */}

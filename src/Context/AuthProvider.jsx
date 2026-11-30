@@ -6,6 +6,7 @@ import AuthContext from "./AuthContext"
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
+    const [limit,setLimit]=useState(4)
 
     useEffect(() => {
         onAuthStateChanged(auth, (currentUser) => {
@@ -17,7 +18,9 @@ const AuthProvider = ({ children }) => {
     }, [])
     const allData = {
         user,
-        loading
+        loading,
+        limit,
+        setLimit
     }
     return (
         <AuthContext value={allData}>{children}</AuthContext>

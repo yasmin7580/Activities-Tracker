@@ -7,6 +7,7 @@ import SignUp from "./Pages/SignUp";
 import SignIn from "./Pages/SignIn";
 import PrivateRoute from "./PrivateRoute/PrivateRoute";
 import Root from "./Root/Root";
+import Setting from "./Pages/Setting";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -25,6 +26,9 @@ const router = createBrowserRouter([
             {
                 path: "/profile",
                 Component: Profile
+            }, {
+                path: "/setting",
+                Component: Setting
             }
         ]
 
